@@ -1,0 +1,57 @@
+/* Apple Light */
+body.apple-light {
+  color-scheme:light;
+  --bg:#f2f2f7;--card:#fff;--text:#1c1c1e;--muted:#606067;--line:#dedee4;
+  --accent:#0066cc;--blue:#007467;--red:#be3029;--tint:#e6f1ff;
+  --shadow:0 1px 3px #172d5010,0 6px 20px #172d5005;
+  --del-bg:#ffebe9;--del-text:#b3221d;--del-over:#bc2922;
+  --exit-bg:#eeeef3;--exit-over:#e0e0e6;
+  font-family:-apple-system,BlinkMacSystemFont,"Apple SD Gothic Neo","Segoe UI",system-ui,sans-serif;
+  font-variant-numeric:tabular-nums;
+}
+[data-appearance=apple-light]{--page:#f2f2f7;--surface:#fff;--mark:#0071e3;--fill:#007aff;--rule:#dcdce3}
+[data-appearance=apple-light] .am-sample>i:first-child {background:linear-gradient(120deg,#deebff,#a9d4ff)}
+[data-appearance=apple-light] .am-sample>span i:nth-child(3n+2){background:#28b65e}
+[data-appearance=apple-light] .am-sample>span i:nth-child(3n){background:#f08b00}
+.apple-light aside{background:#fafafc}
+.apple-light nav button{border-radius:11px}
+.apple-light nav .active{background:var(--tint);color:var(--accent)}
+.apple-light :is(.panel,.card,dialog){border-radius:18px;border-color:#1515250a}
+.apple-light .card.feature,.apple-light .auth-art{
+  background:radial-gradient(ellipse at right top,#abd6ff,transparent 70%),linear-gradient(120deg,#edf5ff,#d6e9ff);
+  color:#0d3055;border-color:#c8dff8;
+}
+.apple-light .auth-art :is(.eyebrow,p),.apple-light .card.feature :is(.label,small),.apple-light .art-cards span{color:#345377}
+.apple-light .auth-art .brand{color:#004d9f}
+.apple-light .art-cards>div{background:#ffffff72;border-color:#fff9}
+.apple-light .card strong{letter-spacing:-.035em}
+.apple-light .primary{background:#006cdb;color:white;border-radius:12px;font-weight:600}
+.apple-light .soft{background:var(--tint);color:var(--accent);border-radius:12px}
+.apple-light .segments{background:#e6e6eb;border-radius:11px}
+.apple-light .segments .selected{background:#fff;color:#171719;border-radius:8px;box-shadow:0 1px 4px #14142025}
+.apple-light :is(input,select,textarea){background-color:#fafafc;accent-color:#0071e3;border-color:#c9c9d1}
+.apple-light :is(input,select,textarea):focus,.apple-light :focus-visible{outline-color:#0071e3}
+.apple-light dialog::backdrop{background:#1014284d}
+.apple-light #toast div{background:#fff;color:#171719;border:1px solid #0001;border-radius:18px;box-shadow:0 5px 25px #17243826}
+@media(prefers-reduced-transparency:no-preference){
+  @supports ((-webkit-backdrop-filter:blur(20px)) or (backdrop-filter:blur(20px))){
+    .apple-light #toast div,.apple-light dialog{background:#fffffff2;-webkit-backdrop-filter:blur(20px);backdrop-filter:blur(20px)}
+  }
+}
+.apple-light .badge.warn{background:#fff1d6;color:#8a4c00}
+.apple-light .note{border-color:#007aff}
+.apple-light .bar{background:linear-gradient(#57acff,#0071e3)}
+.apple-light .rank .track>div{background:var(--rank-color,#007aff)}
+.apple-light .rank:nth-child(6n+2){--rank-color:#24a85a}
+.apple-light .rank:nth-child(6n+3){--rank-color:#ec8700}
+.apple-light .rank:nth-child(6n+4){--rank-color:#9059d9}
+.apple-light .rank:nth-child(6n+5){--rank-color:#eb4163}
+.apple-light .rank:nth-child(6n){--rank-color:#139bbf}
+body.apple-light #ledgerDays{--fc-today-bg-color:#deebff}
+body.apple-light #ledgerDays .ledger-items{--entry:#edf4ff;--stripe:#007aff;--refund:#e1f6ee}
+.apple-light #ledgerDays .cal-entry.refund b{color:var(--blue)}
+.apple-light #ledgerDays .fc-day-today .fc-daygrid-day-number{color:var(--accent)}
+@media(hover:hover){
+  .apple-light .primary:hover{filter:brightness(.93)}
+  .apple-light .soft:hover,.apple-light nav button:hover{background:#dbeaff;color:#004eab;filter:none}
+}

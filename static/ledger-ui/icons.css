@@ -1,0 +1,31 @@
+/*
+* Remix Icon v4.6.0
+* https://remixicon.com
+* https://github.com/Remix-Design/RemixIcon
+*
+* Copyright RemixIcon.com
+* Released under the Apache License Version 2.0
+*
+* Date: 2024-12-17
+*/
+/* Local woff2 and selected classes only. */
+@font-face{font-family:remixicon;src:url('remixicon.woff2') format('woff2');font-display:swap}
+.ledger-icon{font:normal 1.15em/1 remixicon!important;display:inline-block;vertical-align:middle;-webkit-font-smoothing:antialiased}
+.ri-dashboard-line:before { content: "\ec14"; }
+.ri-exchange-funds-line:before { content: "\ecac"; }
+.ri-calendar-2-line:before { content: "\eb21"; }
+.ri-bar-chart-box-line:before { content: "\ea98"; }
+.ri-inbox-2-line:before { content: "\f3a9"; }
+.ri-settings-3-line:before { content: "\f0e6"; }
+.ri-add-line:before { content: "\ea13"; }
+.ri-close-line:before { content: "\eb99"; }
+.ri-arrow-left-s-line:before { content: "\ea64"; }
+.ri-arrow-right-s-line:before { content: "\ea6e"; }
+.ri-arrow-right-line:before { content: "\ea6c"; }
+.ri-check-line:before { content: "\eb7b"; }
+.ri-palette-line:before { content: "\efc5"; }
+.ri-key-2-line:before { content: "\ee6f"; }
+.ri-search-line:before { content: "\f0d1"; }
+.ri-download-2-line:before { content: "\ec54"; }
+.ri-delete-bin-6-line:before { content: "\ec26"; }
+.ri-arrow-down-s-line:before { content: "\ea4e"; }

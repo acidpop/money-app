@@ -1,0 +1,60 @@
+#app main{margin:0 auto;min-width:0;align-self:start}
+#app main>header{flex:none}
+#rangeBar{flex:none}
+#content{min-width:0}
+#app .body-scroll{min-width:0}
+#app .toolbar{align-items:center;gap:10px}
+#app .toolbar .check{margin:0;white-space:nowrap;flex:none;min-height:38px;gap:7px;cursor:pointer}
+#app .toolbar input[type=checkbox]{width:16px;height:16px;margin:0;padding:0;flex:0 0 16px;accent-color:var(--accent)}
+#app .toolbar :is(#query,#filterCategory,button){min-height:38px;height:38px;padding-block:0;line-height:1.4;white-space:nowrap}
+#app .toolbar #query{flex:1 1 150px}
+#app .toolbar #filterCategory{flex:0 1 auto}
+#app main>header{position:relative}
+#app main[data-pending] > header::after{
+ content:"";position:absolute;bottom:-7px;left:0;width:100%;height:2px;
+ background:linear-gradient(90deg,transparent,var(--accent),transparent) no-repeat;
+ background-size:40% 100%;opacity:0;pointer-events:none;
+ animation:money-load 1.1s ease-in-out .25s infinite alternate
+}
+@keyframes money-load{from{background-position:0%;opacity:.55}to{background-position:100%;opacity:1}}
+@media(prefers-reduced-motion:reduce){#app main[data-pending] > header::after{animation:none;background:var(--accent);opacity:.6}}
+@media(min-height:560px){
+ #app{height:100vh;height:100dvh;min-height:0;grid-template-rows:minmax(0,1fr)}
+ #app aside{height:100%}
+ #app main{height:100%;min-height:0;display:flex;flex-direction:column;padding-bottom:0}
+ #app .body-scroll{flex:1 1 auto;min-height:0;overflow:auto;scrollbar-gutter:stable;overflow-anchor:none;padding:3px 4px 10px;margin:0 -4px}
+}
+@media(max-width:700px) and (min-height:560px){
+ #app{display:grid;grid-template-columns:minmax(0,1fr);grid-template-rows:auto minmax(0,1fr)}
+ #app aside{height:auto}
+ #app main{padding-top:14px}
+ #app main>header{margin-bottom:14px;flex-wrap:nowrap}
+ #app #addButton{flex:none}
+ #app main>header :is(.eyebrow,#subtitle){display:none}
+ #app #viewTitle{margin:0}
+ #app #rangeBar{margin-bottom:12px}
+ #app .body-scroll{padding-bottom:max(10px,env(safe-area-inset-bottom))}
+}
+@media(max-width:700px),(min-width:701px) and (max-width:910px){
+ #app .toolbar{display:grid;grid-template-columns:minmax(0,1fr) auto auto;gap:8px}
+ #app .toolbar #query{grid-column:1/3;width:100%;font-size:16px}
+ #app .toolbar #filterCategory{width:100%;min-width:0;max-width:130px}
+ #app .toolbar :is(#query,#filterCategory,button){height:40px;min-height:40px;padding-inline:9px}
+ #app .toolbar .check{font-size:12px;gap:5px}
+ #app .toolbar button{font-size:13px}
+}
+@media(max-width:355px){
+ #app .toolbar #query,#app .toolbar #filterCategory{grid-column:1/-1;max-width:none}
+ #app .toolbar button{padding-inline:6px}
+}
+@media(max-height:559px){
+ html{scrollbar-gutter:stable}
+ #app main>header{margin-bottom:14px}
+}
+@media(max-width:700px){
+ #app #rangeBar .segments{flex:1 1 calc(100% - 95px);min-width:0;margin:0;width:auto}
+ #app #rangeBar #currency{order:1;flex:none;height:38px}
+ #app #rangeBar :is(input,span,#applyRange){order:2}
+ #app #rangeBar input{flex:1 1 34%;max-width:100%;height:38px}
+ #app #rangeBar #applyRange{padding-inline:10px;height:38px}
+}

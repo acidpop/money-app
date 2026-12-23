@@ -1,0 +1,8 @@
+#pkLogin{display:flex;align-items:center;justify-content:center;gap:9px;width:100%;min-height:46px;margin:20px 0 12px;background:var(--tint);color:var(--accent);border:1px solid var(--accent);font-weight:700;transition:background .15s,color .15s}
+#pkLogin[hidden]{display:none}
+#pkLogin:hover,#pkLogin:focus-visible{background:var(--accent);color:var(--card)}
+#pkLogin:disabled{opacity:.65}
+.pk-row{display:flex;align-items:center;justify-content:space-between;gap:10px;border-top:1px solid var(--line);padding:12px 0;overflow-wrap:anywhere}
+.pk-row button{flex:none;color:var(--red);border:1px solid currentColor}
+.pk-row button:hover{color:var(--card);background:var(--red)}
+#modalForm .pk-error{color:var(--red)}

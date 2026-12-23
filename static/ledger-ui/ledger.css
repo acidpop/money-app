@@ -1,0 +1,108 @@
+#app nav button .ledger-icon{font-size:19px!important}
+#themeButton::before{font:18px/1 remixicon;content:"\efc5";width:auto;height:auto;border:0;background:none}
+#closeModal .ledger-icon{font-size:22px!important}
+#app #rangeBar input[type=date]{box-sizing:border-box;min-height:0;height:32px;max-height:32px;padding:0 7px;line-height:normal;font-size:12px;min-width:0}
+#app #rangeBar input::-webkit-date-and-time-value{margin:0;line-height:normal;text-align:center;min-height:0}
+#app #rangeBar input::-webkit-datetime-edit{padding:0}
+#app #rangeBar :is(#applyRange,#currency){height:32px;padding-block:0}
+#app table:has(tr[data-tx]) td:nth-child(2){max-width:clamp(120px,18vw,260px);overflow:hidden;text-overflow:ellipsis}
+table:has(tr[data-tx]) small{overflow:hidden;text-overflow:ellipsis}
+table:has(tr[data-tx]) .amount{min-width:94px}
+@media(max-width:840px){
+ #app table:has(tr[data-tx]),#app table:has(tr[data-tx]) tbody{display:block;width:100%;min-width:0}
+ #app table:has(tr[data-tx]) thead{position:absolute;width:1px;height:1px;clip-path:inset(50%);overflow:hidden}
+ #app table:has(tr[data-tx]) tr{display:grid;grid-template-columns:39px minmax(0,1fr) 55px clamp(86px,24vw,112px);grid-template-rows:auto auto;gap:2px 5px;border-bottom:1px solid var(--line);padding:10px 0;align-items:center}
+ #app table:has(tr[data-tx]) td{display:block;padding:0;border:none;min-width:0;max-width:none;font-size:12px;line-height:1.45;text-overflow:ellipsis;overflow:hidden}
+ #app table:has(tr[data-tx]) td:nth-child(1){grid-area:1/1/3/2;font-size:11px}
+ #app table:has(tr[data-tx]) td:nth-child(2){grid-area:1/2/3/3;font-weight:600}
+ #app table:has(tr[data-tx]) td:nth-child(3){grid-area:1/3;text-align:center}
+ #app table:has(tr[data-tx]) td:nth-child(4){grid-area:2/3;text-align:center;color:var(--muted);font-size:10px}
+ #app table:has(tr[data-tx]) .badge{padding:1px 4px;font-size:10px;line-height:1.4;display:block;overflow:hidden;text-overflow:ellipsis}
+ #app table:has(tr[data-tx]) .amount{grid-area:1/4/3/5;text-align:right;white-space:normal;overflow-wrap:anywhere;font-size:12px;letter-spacing:-.2px}
+ #app table:has(tr[data-tx]) td small{margin-top:2px;font-weight:400}
+ #app table:has(tr[data-tx]) .amount small{display:block!important;line-height:1.25;font-size:10px!important;letter-spacing:-.15px;text-align:right;overflow:visible;white-space:normal}
+ #app table:has(tr[data-tx]) tr:focus-visible{outline:2px solid var(--accent);outline-offset:-2px}
+ #app .table-wrap:has(tr[data-tx]){overflow:visible}
+ #app #rangeBar input[type=date]{-webkit-appearance:none;appearance:none;width:0;flex:1 1 34%;font-size:12px}
+}
+@media(min-width:701px) and (max-width:840px){#app #rangeBar input[type=date]{flex:1 1 105px}}
+@media(max-width:360px){#app table:has(tr[data-tx]) tr{grid-template-columns:34px minmax(0,1fr) 44px 80px;column-gap:3px}#app table:has(tr[data-tx]) td{font-size:11px}}
+.ledger-month .month-head,.month-head>div,.month-head label,.ledger-month .cal-totals{display:flex;align-items:center;gap:6px}
+.ledger-month .month-head{justify-content:space-between;flex-wrap:wrap;margin-bottom:10px}
+#app .month-head h3{margin:0;font-size:16px;font-variant-numeric:tabular-nums}
+.month-head label{margin:0;flex-direction:row;color:var(--muted);font-size:12px}
+.month-head select{padding:6px;color:var(--text)}
+.month-head button{padding:4px 6px;font-size:18px;background:var(--tint);color:var(--accent)}
+.ledger-month .cal-totals{flex-wrap:wrap;font-size:12px;margin-bottom:10px}
+.ledger-month .cal-totals small{color:var(--muted)}
+.ledger-month .hint{margin:10px 0 0;font-size:12px}
+.ledger-month .hint:empty{display:none}
+#ledgerDays{--fc-border-color:var(--line);--fc-today-bg-color:var(--tint);--fc-page-bg-color:var(--card);--fc-neutral-bg-color:var(--bg);font-size:13px}
+#ledgerDays table{white-space:normal;cursor:default}
+#ledgerDays :is(th,td){border-color:var(--line);padding:0;text-align:center;font-size:inherit}
+#ledgerDays tr,#ledgerDays tr:hover{background:none;cursor:default}
+#ledgerDays .fc-col-header-cell{background:var(--bg);font-weight:600;padding-block:5px}
+#ledgerDays .fc-daygrid-day-frame{min-height:82px}
+#ledgerDays .fc-daygrid-day-top{justify-content:flex-end}
+#ledgerDays .fc-daygrid-day-number{padding:4px 7px;font-weight:600}
+#ledgerDays .fc-day-sun :is(.fc-daygrid-day-number,.fc-col-header-cell-cushion){color:var(--red)}
+#ledgerDays .fc-day-sat :is(.fc-daygrid-day-number,.fc-col-header-cell-cushion){color:var(--blue)}
+#ledgerDays .fc-daygrid-day-events{display:none}
+#ledgerDays .fc-day-disabled{background:var(--bg)}
+#ledgerDays .ledger-items{display:block;width:100%;padding:0 5px 6px;text-align:left;font-size:12px;line-height:1.4;color:var(--text);border-radius:4px;white-space:normal}
+#ledgerDays .ledger-items:hover {
+    background: transparent;
+}
+
+.cal-entry {
+    border-radius: 4px;
+    transition: background-color 150ms ease;
+}
+
+.cal-entry .place {
+    transition: color 150ms ease;
+}
+
+@media (hover: hover) and (pointer: fine) {
+    .cal-entry:hover {
+        background-color: var(--tint);
+    }
+
+    .cal-entry:hover .place {
+        color: var(--text);
+    }
+}
+.cal-entry,.cal-net,.cal-more{display:block;padding:4px 3px;overflow-wrap:anywhere;font-variant-numeric:tabular-nums}
+.cal-entry+.cal-entry,.cal-net{border-top:1px solid var(--line)}
+.cal-entry .place{display:block;overflow:hidden;white-space:nowrap;text-overflow:ellipsis;color:var(--muted);font-size:.94em}
+.cal-entry b{display:block;font-weight:600}
+.cal-entry.refund b{color:var(--blue)}
+.cal-more{background:var(--tint);border-radius:4px;text-align:center;margin-block:3px;font-size:.93em}
+.cal-net,.cal-more{color:var(--accent);font-weight:650}
+.ledger-line{display:grid;grid-template-columns:auto minmax(0,1fr) auto;gap:10px;padding:12px 0;border-top:1px solid var(--line);align-items:center;overflow-wrap:anywhere}
+.ledger-line b{text-align:right;font-size:13px}
+.ledger-line small{display:block;color:var(--muted);font-weight:400}
+@media(max-width:700px){
+ #app .ledger-month{padding:9px 5px;margin-inline:-6px}
+ #app .month-head h3{font-size:14px}
+ .ledger-month .month-head,.ledger-month .cal-totals{padding-inline:4px}
+ .month-head>div{gap:3px}
+ .month-head label,.month-head select{font-size:11px}
+ #ledgerDays .fc-daygrid-day-frame{min-height:53px}
+ #ledgerDays .fc-daygrid-day-number{padding:3px 4px;font-size:11px}
+ #ledgerDays .ledger-items{padding:0 1px 3px;font-size:clamp(9px,2.55vw,12px);letter-spacing:-.35px}
+ .cal-entry,.cal-net,.cal-more{padding:4px 1px}
+ .cal-entry .place{font-size:1em}
+ .ledger-month .hint{padding:0 5px}
+}
+
+.cal-net small{display:block;font-size:.93em;font-weight:400;color:var(--muted)}
+.price-short{display:none}
+@media(max-width:440px){
+ .price-wide{display:none}
+ .price-short{display:inline}
+ .ledger-month .month-head,.month-head label{gap:3px}
+ .month-head select{padding:4px}
+ .month-head button{padding-inline:3px}
+ .cal-entry b,.cal-net{letter-spacing:-.55px}
+}

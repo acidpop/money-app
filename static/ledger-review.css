@@ -1,0 +1,16 @@
+.lr-box{display:grid;gap:10px;min-width:0;margin:12px 0}
+.lr-box .lr-grid{display:grid;grid-template-columns:minmax(0,1fr) minmax(90px,30%);gap:10px}
+.lr-grid label,.lr-grid input,.lr-grid select{min-width:0;width:100%;margin:0}
+.lr-grid input,.lr-grid select{box-sizing:border-box;min-height:40px;margin-top:5px;font-variant-numeric:tabular-nums}
+.lr-box .lr-tools{display:flex;flex-wrap:wrap;gap:8px;align-items:center}
+.lr-box small{color:var(--muted);line-height:1.55;flex-basis:100%}
+.lr-box button{min-height:40px;max-width:100%;white-space:normal}
+.lr-why,.lr-preview{min-width:0;overflow-wrap:anywhere}
+.lr-why pre{white-space:pre-wrap;overflow-wrap:anywhere}
+.lr-why ul{margin:5px 0;padding-inline-start:18px}
+.lr-box :empty:is(.lr-why,.lr-msg,.lr-tools,.lr-fx){display:none}
+.lr-preview{background:var(--tint);padding:12px;border-radius:10px}
+.lr-preview button{display:block;margin-top:8px}
+.lr-msg{font-size:14px;line-height:1.5}
+#modal:has(.lr-box){width:min(640px,95vw);max-height:90dvh;overflow:auto}
+#modal:has(.lr-box) .actions{flex-wrap:wrap}

@@ -1,0 +1,44 @@
+.ledger-ai{grid-column:1/-1;min-width:0}
+.lai-options{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
+.ledger-ai .lai-options button{position:relative;text-align:left;padding:14px;border-radius:12px;background:var(--card);color:var(--text);border:1px solid var(--line);min-width:0}
+.ledger-ai .lai-options button:hover,.ledger-ai .lai-options [aria-pressed=true]{border-color:var(--accent);background:var(--tint)}
+.lai-options [aria-pressed=true] strong{color:var(--accent)}
+.lai-options [aria-pressed=true] strong:after{content:'사용 중';display:inline-block;margin-left:8px;font-size:11px}
+.lai-options small{margin-top:6px;display:block;color:var(--muted)}
+.lai-actions{display:flex;gap:8px;flex-wrap:wrap}
+.lai-guide pre{white-space:pre-wrap;overflow-wrap:anywhere}
+#laiForm .check{display:flex;align-items:flex-start;gap:9px;line-height:1.6}
+#laiForm .check input{width:18px;height:18px;flex:none}
+@media(max-width:540px){.lai-options{grid-template-columns:1fr}}
+
+.lai-retry{margin:0 0 14px;padding:12px;border-radius:10px;background:var(--tint);display:grid;gap:8px;justify-items:start}
+.lai-retry small{line-height:1.55;color:var(--muted)}
+.lai-retry button{min-height:42px}
+.lai-retry button:disabled{opacity:.65;cursor:wait}
+.lai-retry [role=status]{color:var(--red);font-size:14px;overflow-wrap:anywhere}
+.lai-retry [role=status]:empty{display:none}
+@media(max-width:540px){.lai-retry button{width:100%}}
+
+.lai-meter{margin:16px 0;padding:14px 0;border-block:1px solid var(--line)}
+.lai-meter-head,.lai-meter-head>div{display:flex;align-items:center;gap:4px;flex-wrap:wrap}
+.lai-meter-head{justify-content:space-between;gap:10px}
+.lai-meter-head>div{border-radius:10px;background:var(--bg);padding:3px}
+.lai-meter-head [data-lai-period]{font-size:13px;background:transparent;color:var(--muted);min-height:34px;padding:5px 10px;border:0;border-radius:8px}
+.lai-meter-head [aria-pressed=true]{background:var(--tint);color:var(--accent);font-weight:700}
+.lai-stats{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px;margin:16px 0;font-size:13px;color:var(--muted)}
+.lai-stats strong{display:block;margin:5px 0;color:var(--text);font-variant-numeric:tabular-nums;font-size:19px;overflow-wrap:anywhere}
+.lai-meter small{color:var(--muted);line-height:1.6}
+.lai-meter a{display:block;margin-top:8px;color:var(--accent);font-size:13px}
+@media(max-width:600px){.lai-stats{grid-template-columns:1fr;gap:9px}.lai-stats>div{display:grid;grid-template-columns:auto 1fr;align-items:center}.lai-stats strong{text-align:right;font-size:16px;margin:0}.lai-stats small{grid-column:1/-1;text-align:right}}
+
+/* ledger-gemini */
+#content .pagination button:disabled,
+#content .pagination button:disabled:hover,
+#content .pagination button:disabled *{
+    cursor:default;filter:none;transform:none;box-shadow:none;background:transparent;color:var(--muted)
+}
+.ledger-ai .lai-options{grid-template-columns:repeat(3,minmax(0,1fr))}
+.ledger-ai .lai-options button{padding:13px 12px;overflow-wrap:anywhere}
+.lai-options strong{display:block;line-height:1.55}
+#laiForm a,.ledger-ai a{color:var(--accent)}
+@media(max-width:850px){.ledger-ai .lai-options{grid-template-columns:1fr}}

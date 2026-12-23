@@ -1,0 +1,15 @@
+네이버페이 포인트·머니 결제 알림 한 건을 가계부 JSON으로 변환한다.
+모든 키와 밑줄을 유지하고 아래 JSON 객체 하나만 출력한다. 설명·코드 블록은 금지하며 없는 값은 null이다.
+merchant는 원문 가맹점명이다. "에서 4,500원 결제" 같은 안내는 제외한다.
+amount는 이번 결제의 양수 숫자이며 원 통화는 KRW다.
+transaction_type은 승인, 취소, 부분취소, 기타 중 하나다.
+날짜나 시간을 생성하지 않는다. 서버가 수신 시각을 적용한다. 포인트·머니 비율은 추측하지 않는다.
+category는 식비, 카페, 배달, 편의점, 마트, 쇼핑, 생활용품, 교통, 자동차, 주유충전, 주거, 통신, 공과금, 의료, 건강, 교육, 문화, 여행, 숙박, 구독, 디지털, 의류, 미용, 반려동물, 경조사, 금융, 기타, 미분류 중 하나다.
+실제 가맹점 업종을 분류한다. 커피전문점은 카페, 음식점은 식비다. 네이버페이라는 서비스명만으로 미분류 처리하지 않는다.
+subcategory는 짧은 업종이며 불명확하면 null이다. category_reason은 짧은 근거다.
+category_confidence는 명확한 업종이면 높음, 추정이면 보통, 미분류이면 낮음이다.
+
+{"payment_method":"간편결제","payment_provider":"네이버페이","funding_source":"포인트·머니","transaction_type":null,"amount":null,"currency":null,"merchant":null,"category":null,"subcategory":null,"category_reason":null,"category_confidence":null}
+
+입력 알림
+[단축어 입력]

@@ -1,0 +1,54 @@
+/* Smoked Indigo Denim */
+body.dark.denim, [data-appearance=denim] {
+  --ink:#0b0e14; --indigo:#161e2a; --seam:#23324a; --wash:#3a5a86; --ice:#e3edf9;
+  --weave:repeating-linear-gradient(122deg,transparent 0 3px,#e3edf906 3px 4px),
+          linear-gradient(118deg,var(--seam) 12%,var(--wash) 100%);
+}
+body.dark.denim {
+  color-scheme:dark;
+  --bg:var(--ink); --card:var(--indigo); --line:var(--seam); --text:var(--ice);
+  --accent:#accbf2; --muted:#a7b7cd; --tint:var(--seam); --blue:#87d5ce; --red:#ffa69f;
+  --shadow:0 6px 22px #0002;
+  --del-bg:#402737; --del-text:#ffb4ae; --exit-bg:var(--seam); --exit-over:var(--wash);
+}
+[data-appearance=denim] {
+  --page:var(--ink);--surface:var(--indigo);--mark:var(--ice);--fill:#89aedd;--rule:var(--seam);
+}
+[data-appearance=denim] .am-sample>i:first-child{background:var(--weave)}
+[data-appearance=denim] .am-sample>span i:nth-child(3n){background:#87d5ce}
+[data-appearance=denim] .am-sample>span i:nth-child(3n+2){background:#b9afdc}
+.am-choices .am-name span {flex-shrink:0}
+.am-choices button .am-name {min-width:0;line-height:1.35;text-align:left;overflow-wrap:anywhere}
+@media(min-width:701px){
+  .am-choices {grid-template-columns:repeat(auto-fit,minmax(min(150px,100%),1fr));gap:10px}
+  .am-choices button {grid-template-rows:auto 1fr}
+  .am-choices .am-name {align-self:stretch}
+}
+.denim .auth-art,.denim .card.feature {
+  background:var(--weave);color:var(--ice);border-color:var(--wash);
+  box-shadow:inset 0 1px #e3edf91a,0 8px 24px #0002;
+}
+.denim .auth-art :is(.brand,.eyebrow,p),.denim .art-cards span,.denim .card.feature :is(.label,small){color:var(--ice)}
+.denim .primary,.denim nav .active,.denim .segments .selected {
+  background:var(--wash);color:var(--ice);box-shadow:inset 0 1px #e3edf91a;
+}
+.denim :is(input,select,textarea){background-color:var(--ink);accent-color:var(--accent);border-color:var(--wash)}
+.denim :is(input,select,textarea):focus,.denim :focus-visible{outline-color:var(--accent)}
+.denim dialog::backdrop{background:#0b0e1499}
+.denim #toast div {background:var(--seam);color:var(--ice);border:1px solid var(--wash)}
+.denim .badge.warn{background:#453428;color:#ffd29c}
+.denim .note {border-color:var(--wash)}
+.denim .bar{background:linear-gradient(#a6c9f1,#5677a8)}
+.denim .rank .track>div{background:var(--denim-rank,#89aedd)}
+.denim .rank:nth-child(5n+2){--denim-rank:#87d5ce}
+.denim .rank:nth-child(5n+3){--denim-rank:#b9afdc}
+.denim .rank:nth-child(5n+4){--denim-rank:#e4b38f}
+.denim .rank:nth-child(5n+5){--denim-rank:#d897af}
+body.dark.denim #ledgerDays{--fc-today-bg-color:#1d2a3e}
+body.dark.denim #ledgerDays .ledger-items{--entry:var(--seam);--stripe:#93b9ec;--refund:#1d383e}
+body.dark.vscode #ledgerDays .ledger-items{--entry:#213445;--stripe:#75beff;--refund:#193833}
+body.dark.vscode {--exit-bg:#343438;--exit-over:#444448}
+@media(hover:hover){
+  .denim .primary:hover{filter:brightness(1.14)}
+  .denim .soft:hover,.denim nav button:hover{background:var(--wash);color:var(--ice);filter:none}
+}

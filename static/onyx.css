@@ -1,0 +1,92 @@
+/* Onyx */
+body.dark.onyx {
+  color-scheme:dark;
+  --bg:#131315; --card:#1e1e21; --line:#343437;
+  --text:#f3f0eb; --muted:#b0ada9; --accent:#e6c496;
+  --tint:#383028; --blue:#8ed1c6; --red:#f29a94;
+  --shadow:0 6px 22px #0002,inset 0 1px #ffffff04;
+  --hero:radial-gradient(ellipse at 105% 0%,#87674855,transparent 68%),
+         linear-gradient(125deg,#302a26,#252326);
+}
+[data-appearance=onyx] {
+  --page:#131315; --surface:#1e1e21; --mark:#e6c496; --fill:#dbb584; --rule:#403b36;
+}
+[data-appearance=onyx] .am-sample>i:first-child {background:linear-gradient(125deg,#43372d,#71563e)}
+[data-appearance=onyx] .am-sample>span i:nth-child(3n+2){background:#8cc2ba}
+[data-appearance=onyx] .am-sample>span i:nth-child(3n){background:#b2a4d4}
+.onyx aside {background:#19191b}
+.onyx .auth-art,.onyx .card.feature {
+  background:var(--hero); color:#fff8ee; border-color:#57483b;
+}
+.onyx .auth-art .brand,.onyx .card.feature .label {color:var(--accent)}
+.onyx .auth-art :is(p,.eyebrow),.onyx .art-cards span,.onyx .card.feature small {color:#d6c9ba}
+.onyx :is(.panel,.card,dialog){box-shadow:var(--shadow)}
+.onyx dialog::backdrop{background:#08070999}
+.onyx #toast div {background:#322e2a;color:#f9e7cc;border:1px solid #534638}
+.onyx .primary {color:#251d16;background:linear-gradient(#edd1ab,#dfbb8c);font-weight:650}
+.onyx nav .active {background:var(--tint);color:var(--accent);box-shadow:inset 0 0 0 1px #ebc99519}
+.onyx :is(input,select,textarea){background-color:#19191c;accent-color:var(--accent)}
+.onyx :is(input,select,textarea):focus,.onyx :focus-visible {outline-color:var(--accent)}
+.onyx .badge.warn {color:#ffc998;background:#462f22}
+.onyx .note {border-color:var(--accent)}
+.onyx .bar {background:linear-gradient(#e7c696,#af865e)}
+.onyx .rank .track>div {background:var(--tone,var(--accent))}
+.onyx .rank:nth-child(5n+2){--tone:#8cc2ba}
+.onyx .rank:nth-child(5n+3){--tone:#b2a4d4}
+.onyx .rank:nth-child(5n+4){--tone:#dd9986}
+.onyx .rank:nth-child(5n+5){--tone:#91accb}
+@media(hover:hover){
+  .onyx .primary:hover {filter:brightness(1.07)}
+  .onyx .soft:hover,.onyx nav button:hover{background:#45392f;color:#ffe3be;filter:none}
+}
+
+/* Shared actions. Keep their original size and placement. */
+body {--del-bg:#fceceb;--del-text:#a43337;--del-over:#b8363e;--exit-bg:#edf0ee;--exit-over:#dfe6e2}
+body.dark {--del-bg:#452e32;--del-text:#ffaba6;--del-over:#aa353e;--exit-bg:#303a3e;--exit-over:#404d51}
+body.dark.onyx {--del-bg:#42292b;--del-text:#ffaca4;--exit-bg:#2d2d31;--exit-over:#3b3b40}
+body :is(button#mobileLogout,button#logoutButton) {
+  --btn-bg:var(--exit-bg);--btn-text:var(--text);--btn-over:var(--exit-over);--btn-hover-text:var(--text);
+}
+body :is(button.danger,button.cat-delete,button[data-delete-tx],button[data-rule],button[data-pk-remove],button#confirmDelete,button#catDelete) {
+  --btn-bg:var(--del-bg);--btn-text:var(--del-text);--btn-over:var(--del-over);--btn-hover-text:white;
+}
+body :is(button#mobileLogout,button#logoutButton,button.danger,button.cat-delete,button[data-delete-tx],button[data-rule],button[data-pk-remove],button#confirmDelete,button#catDelete) {
+  background:var(--btn-bg)!important;color:var(--btn-text)!important;
+  border:1px solid transparent!important;box-shadow:none!important;
+  text-decoration:none;filter:none!important;font-weight:600;border-radius:9px;
+  transition:background-color .14s,color .14s;
+}
+@media(hover:hover){
+  body :is(button#mobileLogout,button#logoutButton,button.danger,button.cat-delete,button[data-delete-tx],button[data-rule],button[data-pk-remove],button#confirmDelete,button#catDelete):enabled:hover {
+    background:var(--btn-over)!important;color:var(--btn-hover-text)!important;
+  }
+}
+
+/* FullCalendar: keep the whole day as a single hit target. */
+#ledgerDays .ledger-items {--entry:#edf4ef;--refund:#eaf2fc;--stripe:#51886c}
+.dark #ledgerDays .ledger-items {--entry:#2d3b38;--refund:#2d3947;--stripe:var(--accent)}
+.onyx #ledgerDays .ledger-items {--entry:#342e29;--refund:#253b39}
+#ledgerDays .ledger-items:hover {background:transparent;filter:none}
+#ledgerDays .ledger-items .cal-entry {
+  position:relative;display:block;min-width:0;max-width:100%;overflow:hidden;
+  padding:7px 5px 7px 11px;margin-bottom:4px;border:0;border-radius:7px;
+  background:var(--entry);line-height:1.4;text-align:left;
+  transition:box-shadow 150ms ease;
+}
+#ledgerDays .cal-entry::before {
+  content:"";position:absolute;left:3px;top:5px;bottom:5px;width:3px;
+  border-radius:3px;background:var(--stripe);pointer-events:none;
+}
+#ledgerDays .cal-entry .place {color:var(--text);opacity:.83;margin-bottom:2px}
+#ledgerDays .ledger-items .cal-entry.refund {background:var(--refund);--stripe:var(--blue)}
+#ledgerDays .cal-entry.refund b {color:#305f90}
+.dark #ledgerDays .cal-entry.refund b {color:var(--blue)}
+@media(hover:hover){
+  #ledgerDays .ledger-items .cal-entry:hover {
+    box-shadow:inset 0 0 0 1px var(--stripe)
+  }
+}
+@media(max-width:700px){
+  #ledgerDays .ledger-items .cal-entry {padding:6px 1px 6px 5px;margin-bottom:3px;border-radius:4px}
+  #ledgerDays .cal-entry::before {left:0;width:2px;top:4px;bottom:4px}
+}

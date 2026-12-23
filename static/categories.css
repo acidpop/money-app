@@ -1,0 +1,116 @@
+.cat-panel{grid-column:1/-1}
+.cat-bar,.cat-row,.cat-buttons,.cat-palette,.cat-edit{display:flex;align-items:center;gap:8px}
+.cat-bar{justify-content:space-between}
+#app .cat-bar h3{margin:0}
+.cat-buttons,.cat-palette{margin:14px 0;flex-wrap:wrap}
+#catArea p{margin:8px 0}
+#catSearch{width:100%}
+#catRows{max-height:56vh;overflow:auto;overscroll-behavior:contain}
+.cat-row{border-top:1px solid var(--line);padding:6px 0}
+.cat-row button{padding:6px 10px}
+.cat-row button:disabled{opacity:.25;cursor:default}
+.cat-row button:hover{background:var(--tint)}
+.cat-row .cat-edit{flex:1;min-width:0;text-align:left;overflow-wrap:anywhere}
+.cat-edit small{display:block;color:var(--muted);font-size:11px}
+.cat-symbol{font:normal 18px/1 remixicon;vertical-align:middle;-webkit-font-smoothing:antialiased;display:inline-block}
+.badge .cat-symbol{font-size:14px;margin-right:3px}
+.cat-edit .cat-symbol{font-size:21px}
+.cat-icons{display:grid;grid-template-columns:repeat(6,1fr);gap:5px}
+.cat-icons button{background:var(--bg);padding:10px 0;min-width:0}
+.cat-icons button:hover,.cat-icons button[aria-pressed=true]{background:var(--tint);box-shadow:inset 0 0 0 2px var(--accent)}
+.cat-icons i{font-size:22px}
+.cat-palette button{width:25px;height:25px;border-radius:50%;padding:0}
+.cat-palette input{width:40px;padding:1px;height:32px}
+.cat-delete{background:#b64239;color:white;margin-right:auto}
+.cat-error{color:var(--red);margin-top:10px}
+@media(max-width:700px){
+ .cat-row{gap:3px}.cat-row button{padding:6px}
+ .cat-buttons{gap:6px}.cat-buttons button{padding:6px 9px;font-size:12px}
+ .cat-palette{gap:5px}.cat-palette button{width:21px;height:21px}
+ .cat-icons i{font-size:19px}
+}
+@media(max-width:480px){.badge .cat-symbol{display:none}}
+/* Selected glyphs from Remix Icon 4.6.0, Apache 2.0. See ledger-ui/LICENSE-remix.txt. */
+.cat-tag:before{ content: "\f023"; }
+.cat-restaurant:before{ content: "\f084"; }
+.cat-cup:before{ content: "\ec06"; }
+.cat-bike:before{ content: "\f08c"; }
+.cat-store:before{ content: "\f1a5"; }
+.cat-cart:before{ content: "\f120"; }
+.cat-bus:before{ content: "\eb13"; }
+.cat-car:before{ content: "\eb39"; }
+.cat-gas:before{ content: "\edad"; }
+.cat-home:before{ content: "\ee1d"; }
+.cat-phone:before{ content: "\f15a"; }
+.cat-health:before{ content: "\ee37"; }
+.cat-book:before{ content: "\eadb"; }
+.cat-plane:before{ content: "\f005"; }
+.cat-film:before{ content: "\ef7f"; }
+.cat-gift:before{ content: "\edbb"; }
+.cat-bank:before{ content: "\ea94"; }
+.cat-wallet:before{ content: "\f2ac"; }
+.cat-game:before{ content: "\edab"; }
+.cat-music:before{ content: "\ef83"; }
+.cat-symbol.cat-tools:before{ content: "\f21b"; }
+.cat-clothes:before{ content: "\f112"; }
+.cat-heart:before{ content: "\ee0f"; }
+.cat-up:before{ content: "\ea78"; }
+.cat-down:before{ content: "\ea4e"; }
+.cat-pet:before{content:"\eab8"}
+
+.cat-symbol.cat-evcharge:before{content:"\eb49"}
+
+.cat-symbol.cat-parking:before{content:"\efce"}
+
+.cat-symbol.cat-carwash:before{content:"\eb3b"}
+
+.cat-symbol.cat-taxi:before{content:"\f1ea"}
+
+.cat-symbol.cat-lodging:before{content:"\ee39"}
+
+.cat-symbol.cat-pastry:before{content:"\eb19"}
+
+.cat-symbol.cat-drinks:before{content:"\edd3"}
+
+.cat-symbol.cat-pharmacy:before{content:"\eb37"}
+
+.cat-symbol.cat-beauty:before{content:"\f0c3"}
+
+.cat-symbol.cat-sport:before{content:"\f0a5"}
+
+.cat-symbol.cat-family:before{content:"\efca"}
+
+.cat-symbol.cat-computer:before{content:"\ebca"}
+
+/* category-grip */
+#catRows{isolation:isolate;overflow-anchor:none}
+#catRows .cat-grip{
+    flex:0 0 44px;height:44px;display:grid;place-items:center;
+    padding:0;border:0;border-radius:9px;background:transparent;color:var(--muted);
+    cursor:grab;touch-action:none;user-select:none;-webkit-user-select:none;
+    -webkit-touch-callout:none;-webkit-tap-highlight-color:transparent;
+}
+#catRows .cat-grip::before{
+    content:"";width:16px;height:24px;pointer-events:none;
+    background:radial-gradient(circle,currentColor 2px,transparent 2.3px) 0 0/8px 8px;
+}
+#catRows .cat-grip:disabled{touch-action:auto;cursor:default}
+@media(hover:hover){
+    #catRows .cat-grip:enabled:hover{color:var(--accent);background:var(--tint)}
+}
+#catRows.cat-sorting{cursor:grabbing;user-select:none;-webkit-user-select:none;scroll-behavior:auto}
+#catRows.cat-sorting .cat-row:not(.cat-lift){transition:transform 115ms ease-out}
+#catRows .cat-row.cat-lift,#catRows .cat-placed{
+    background:var(--tint);border-radius:9px;box-shadow:inset 3px 0 var(--accent);
+}
+#catRows .cat-row.cat-lift{
+    position:relative;z-index:3;will-change:transform;
+    box-shadow:inset 3px 0 var(--accent),0 5px 15px #0003;transition:none;
+}
+#catRows .cat-lift .cat-grip,#catRows .cat-placed .cat-grip{color:var(--accent)}
+#catRows .cat-lift .cat-grip{cursor:grabbing}
+#catPosition{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}
+
+@media(prefers-reduced-motion:reduce){
+    #catRows.cat-sorting .cat-row:not(.cat-lift){transition:none}
+}

@@ -1,0 +1,14 @@
+.cal-totals{display:flex;gap:6px 12px;flex-wrap:wrap;margin:0 0 12px;font-size:12px}
+.cal-totals span{padding:4px 9px;background:var(--bg);border:1px solid var(--line);border-radius:7px}
+.cal-totals b{margin-left:4px;font-variant-numeric:tabular-nums}
+#app .cal-multi .day strong{display:block;font-size:12px;font-weight:600;line-height:1.45;letter-spacing:-.25px;margin:3px 0 0;font-variant-numeric:tabular-nums}
+.cal-multi [data-ccy],.cal-totals [data-ccy]{color:var(--accent)}
+.cal-multi [data-ccy=KRW],.cal-totals [data-ccy=KRW]{color:var(--text)}
+.cal-multi [data-ccy=USD],.cal-totals [data-ccy=USD]{color:var(--blue)}
+#app .cal-multi+.hint{margin:10px 0 0;font-size:12px}
+@media(max-width:700px){
+ #app .cal-multi{gap:3px}
+ #app .cal-multi .day{padding:4px 2px;min-width:0}
+ #app .cal-multi .day strong{font-size:clamp(9px,2.3vw,12px);letter-spacing:-.35px;overflow-wrap:anywhere}
+ #app .cal-multi .day-name{padding:5px 0}
+}

@@ -1,0 +1,11 @@
+PRAGMA journal_mode=WAL;
+CREATE TABLE IF NOT EXISTS users(id INTEGER PRIMARY KEY, username TEXT UNIQUE NOT NULL, password TEXT NOT NULL, admin INTEGER DEFAULT 0, epoch INTEGER DEFAULT 0, otp TEXT, otp_last INTEGER DEFAULT -1, otp_pending TEXT, push_user TEXT, push_token TEXT, push_verified INTEGER DEFAULT 0);
+CREATE TABLE IF NOT EXISTS limits(key TEXT PRIMARY KEY, count INTEGER, expires INTEGER);
+CREATE TABLE IF NOT EXISTS challenges(id TEXT PRIMARY KEY, user_id INTEGER, kind TEXT, code TEXT, expires INTEGER, attempts INTEGER DEFAULT 0, used INTEGER DEFAULT 0);
+CREATE TABLE IF NOT EXISTS tokens(id INTEGER PRIMARY KEY, user_id INTEGER NOT NULL REFERENCES users(id), label TEXT, digest TEXT UNIQUE, created TEXT, last_used TEXT, revoked INTEGER DEFAULT 0);
+CREATE TABLE IF NOT EXISTS notifications(id INTEGER PRIMARY KEY, user_id INTEGER NOT NULL REFERENCES users(id), event_id TEXT NOT NULL, raw TEXT, response TEXT, received TEXT, status TEXT, error TEXT, payload_digest TEXT, UNIQUE(user_id,event_id));
+CREATE TABLE IF NOT EXISTS transactions(id INTEGER PRIMARY KEY, user_id INTEGER NOT NULL REFERENCES users(id), notification_id INTEGER UNIQUE REFERENCES notifications(id), data TEXT NOT NULL, occurred TEXT, time_basis TEXT, amount TEXT, currency TEXT, flow TEXT, category TEXT, merchant TEXT, review INTEGER DEFAULT 0, note TEXT DEFAULT '', matched_id INTEGER REFERENCES transactions(id), created TEXT);
+CREATE INDEX IF NOT EXISTS tx_owner_date ON transactions(user_id,occurred);
+CREATE TABLE IF NOT EXISTS rules(id INTEGER PRIMARY KEY, user_id INTEGER NOT NULL REFERENCES users(id), merchant TEXT, category TEXT, flow TEXT, UNIQUE(user_id,merchant));
+CREATE TABLE IF NOT EXISTS budgets(user_id INTEGER NOT NULL REFERENCES users(id), month TEXT, amount TEXT, PRIMARY KEY(user_id,month));
+PRAGMA user_version=1;
